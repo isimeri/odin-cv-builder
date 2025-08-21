@@ -44,11 +44,20 @@ function EditArea({selectedArea, cvInfo, setCVInfo}){
     setCVInfo(newState); 
   }
 
+  const addItemArray = (newItem) => {
+    const arr = cvInfo[areas[selectedArea-1]];
+    const newArr = [...arr];
+    newArr.push(newItem);
+
+    const newState = {...cvInfo, [areas[selectedArea-1]]: newArr};
+    setCVInfo(newState); 
+  }
+
   return (
     <div className="edit-area">
       {selectedArea === 1 && <PersonalEditArea data={cvInfo["personal"]} handleChange={handleChange} handleDelete={deleteItem} />}
-      {selectedArea === 2 && <EducationEditArea data={cvInfo["education"]} handleChange={handleChangeArray} handleDelete={deleteItemArray} />}
-      {selectedArea === 3 && <ExperienceEditArea data={cvInfo["experience"]} handleChange={handleChangeArray} handleDelete={deleteItemArray} />}
+      {selectedArea === 2 && <EducationEditArea data={cvInfo["education"]} handleChange={handleChangeArray} handleDelete={deleteItemArray} handleAdd={addItemArray} />}
+      {selectedArea === 3 && <ExperienceEditArea data={cvInfo["experience"]} handleChange={handleChangeArray} handleDelete={deleteItemArray} handleAdd={addItemArray} />}
       {selectedArea === 4 && <SkillsEditArea data={cvInfo["skills"]} handleChange={handleChange} handleDelete={deleteItem}/>}
       {selectedArea === 5 && <LinksEditArea data={cvInfo["links"]} handleChange={handleChange} handleDelete={deleteItem}/>}
     </div>
