@@ -3,6 +3,7 @@ import EducationEditArea from "./EducationEditArea";
 import ExperienceEditArea from "./ExperienceEditArea";
 import SkillsEditArea from "./SkillsEditArea";
 import LinksEditArea from "./LinksEditArea";
+import "../styles/EditArea.css";
 
 
 function EditArea({selectedArea, cvInfo, setCVInfo}){
@@ -30,7 +31,7 @@ function EditArea({selectedArea, cvInfo, setCVInfo}){
   }
 
   const deleteItemArray = () => {
-    
+
   }
 
   return (

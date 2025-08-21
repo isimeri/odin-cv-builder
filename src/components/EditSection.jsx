@@ -1,6 +1,7 @@
 import { useState } from "react";
 import ButtonList from "./ButtonList";
 import EditArea from "./EditArea";
+import "../styles/EditSection.css";
 
 function EditSection({cvInfo, setCVInfo}){
   const [selectedArea, setSelectedArea] = useState(1);

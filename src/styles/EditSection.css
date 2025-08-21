@@ -1,0 +1,6 @@
+.edit-section{
+  flex-grow: 2;
+  flex-basis: 0;
+  display: flex;
+  gap: 1rem;
+}
