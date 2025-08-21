@@ -1,0 +1,47 @@
+import PersonalEditArea from "./PersonalEditArea";
+import EducationEditArea from "./EducationEditArea";
+import ExperienceEditArea from "./ExperienceEditArea";
+import SkillsEditArea from "./SkillsEditArea";
+import LinksEditArea from "./LinksEditArea";
+
+
+function EditArea({selectedArea, cvInfo, setCVInfo}){
+  const areas = ["personal", "education", "experience", "skills", "links"];
+
+  const handleChange = (e) => {
+    const newObj = {...cvInfo[areas[selectedArea-1]], [e.target.name]: e.target.value};
+    const newState = {...cvInfo, [areas[selectedArea-1]]: newObj};
+    setCVInfo(newState);
+  }
+
+  const handleChangeArray = (e) => {
+    const arr = cvInfo[areas[selectedArea-1]];
+    const index = arr.findIndex(item => item.id === parseInt(e.target.closest(".wrapper").id));
+    const item = arr[index];
+    const newItem = {...item, [e.target.name]: e.target.value};
+    const newArr = [...arr];
+    newArr.splice(index, 1, newItem);
+    const newState = {...cvInfo, [areas[selectedArea-1]]: newArr};
+    setCVInfo(newState);
+  }
+
+  const deleteItem = () => {
+
+  }
+
+  const deleteItemArray = () => {
+    
+  }
+
+  return (
+    <div className="edit-area">
+      {selectedArea === 1 && <PersonalEditArea data={cvInfo["personal"]} handleChange={handleChange} handleDelete={deleteItem} />}
+      {selectedArea === 2 && <EducationEditArea data={cvInfo["education"]} handleChange={handleChangeArray} handleDelete={deleteItemArray} />}
+      {selectedArea === 3 && <ExperienceEditArea data={cvInfo["experience"]} handleChange={handleChangeArray} handleDelete={deleteItemArray} />}
+      {selectedArea === 4 && <SkillsEditArea data={cvInfo["skills"]} handleChange={handleChange} handleDelete={deleteItem}/>}
+      {selectedArea === 5 && <LinksEditArea data={cvInfo["links"]} handleChange={handleChange} handleDelete={deleteItem}/>}
+    </div>
+  )
+}
+
+export default EditArea;

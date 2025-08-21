@@ -1,0 +1,79 @@
+import { useState } from "react";
+import EditSection from "./components/EditSection";
+import DisplaySection from "./components/DisplaySection";
+import "./styles/App.css";
+
+const exampleCV = {
+  personal: {
+    firstName: "John",
+    lastName: "Smith",
+    email: "john.smith@emoil.comb",
+    phone: "555-555-5555",
+    description: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Necessitatibus corporis non soluta minima dolor nobis ab sapiente tenetur assumenda expedita quidem harum, corrupti earum dicta aliquam."
+  },
+  education: [
+    {
+      id: 1,
+      school: "Porkrub University",
+      degree: "Software engineer",
+      startDate: "sep/2005",
+      endDate: "jul/2008"
+    },
+    {
+      id: 2,
+      school: "Spedicey College",
+      degree: "Fast runner",
+      startDate: "sep/2008",
+      endDate: "jul/2009"
+    }
+  ],
+  experience: [
+    {
+      id: 1,
+      company: "McDolan",
+      jobTitle: "Sys Admin",
+      startDate: "aug/2008",
+      endDate: "jan/2014",
+      description: "Lorem ipsum dolor sit, amet consectetur adipisicing elit. Deserunt doloremque assumenda sunt accusamus ratione asperiores recusandae, maxime necessitatibus quas exercitationem."
+    },
+    {
+      id: 2,
+      company: "Holemart",
+      jobTitle: "Sys Admin",
+      startDate: "apr/2014",
+      endDate: "oct/2022",
+      description: "Lorem ipsum dolor sit, amet consectetur adipisicing elit. Deserunt doloremque assumenda sunt accusamus ratione asperiores recusandae, maxime necessitatibus quas exercitationem."
+    },
+    {
+      id: 3,
+      company: "SecSonship",
+      jobTitle: "CEO",
+      startDate: "nov/2022",
+      endDate: "present",
+      description: "Lorem ipsum dolor sit, amet consectetur adipisicing elit. Deserunt doloremque assumenda sunt accusamus ratione asperiores recusandae, maxime necessitatibus quas exercitationem."
+    }
+  ],
+  skills: {
+    skills: "cooking, cleaning, coding",
+    certifications: "MTT Data Structures, MTT Algorithms"
+  },
+  links: {
+    website: "johnsmith.teck",
+    linkedin: "linkedin.com/john-smith-teck",
+    github: "github.com/johnsmithteck"
+
+  }
+};
+
+function App() {
+  const [cvInfo, setCVInfo] = useState(exampleCV);
+
+  return (
+    <div className="App">
+      <EditSection cvInfo={cvInfo} setCVInfo={setCVInfo} />
+      <DisplaySection cvInfo={cvInfo} />
+    </div>
+  );
+}
+
+export default App;
