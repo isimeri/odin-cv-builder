@@ -26,12 +26,22 @@ function EditArea({selectedArea, cvInfo, setCVInfo}){
     setCVInfo(newState);
   }
 
-  const deleteItem = () => {
-
+  const deleteItemArray = (e) => {
+    const arr = cvInfo[areas[selectedArea-1]];
+    const index = arr.findIndex(item => item.id === parseInt(e.target.closest(".hwrapper").id));
+    const newArr = [...arr];
+    newArr.splice(index, 1);
+    const newState = {...cvInfo, [areas[selectedArea-1]]: newArr};
+    setCVInfo(newState); 
   }
 
-  const deleteItemArray = () => {
-
+  const deleteItem = () => {
+    const newObj = {};
+    for(let prop in cvInfo[areas[selectedArea-1]]){
+      newObj[prop] = "";
+    }
+    const newState = {...cvInfo, [areas[selectedArea-1]]: newObj};
+    setCVInfo(newState); 
   }
 
   return (
