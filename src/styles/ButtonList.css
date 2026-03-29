@@ -1,12 +1,3 @@
-:root {
-  --gray1: #222;
-  --gray2: #444;
-  --gray3: #777;
-  --gray4: #999;
-  --gray5: #aaa;
-  --gray6: #ccc;
-  --gray7: #ddd;
-}
 .button-list{
   display: flex;
   flex-direction: column;

@@ -3,6 +3,26 @@ import EditSection from "./components/EditSection";
 import DisplaySection from "./components/DisplaySection";
 import "./styles/App.css";
 
+const emptyCV = {
+  personal: {
+    firstName: "",
+    lastName: "",
+    email: "",
+    phone: "",
+    description: ""
+  },
+  education: [],
+  experience: [],
+  skills: {
+    skills: "",
+    certifications: ""
+  },
+  links: {
+    website: "",
+    linkedin: "",
+    github: ""
+  }
+}
 const exampleCV = {
   personal: {
     firstName: "John",
@@ -68,10 +88,19 @@ const exampleCV = {
 function App() {
   const [cvInfo, setCVInfo] = useState(exampleCV);
 
+  const loadSampleCV = () => {
+    setCVInfo(exampleCV);
+  }
+
+  const clearCV = () => {
+    setCVInfo(emptyCV);
+  }
+
+
   return (
     <div className="App">
       <EditSection cvInfo={cvInfo} setCVInfo={setCVInfo} />
-      <DisplaySection cvInfo={cvInfo} />
+      <DisplaySection cvInfo={cvInfo} loadSampleCV={loadSampleCV} clearCV={clearCV} />
     </div>
   );
 }

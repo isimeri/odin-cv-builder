@@ -1,32 +1,61 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Fragment } from "react";
 import DeleteButton from "./DeleteButton";
 
 function ExperienceEditArea({data, handleChange, handleDelete, handleAdd}){
   const [selectedId, setSelectedId] = useState(0);
+  const [newItemFlag, setNewItemFlag] = useState(false);
+  const [currentItem, setCurrentItem] = useState({});
 
   const handleSelectId = (e) => {
     setSelectedId(parseInt(e.target.id));
+    const item = data.find(it => it.id === parseInt(e.target.id));
+    setCurrentItem(item);
   }
 
-  const [newItemFlag, setNewItemFlag] = useState(false);
 
-  const toggleNewItemFlag = () => {
-    setNewItemFlag(!newItemFlag);
-  }
-
-  const handleAddNewItem = () => {
-    const company = document.getElementById("company-name").value
-    const jobTitle = document.getElementById("job-title").value
-    const startDate = document.getElementById("start-date").value
-    const endDate = document.getElementById("end-date").value
-    const description = document.getElementById("description").value
+  const handleAddNewItem = (e) => {
+    e.preventDefault();
+    const form = document.querySelector("#new-experience-form")
+    const company = form.getElementById("company-name").value
+    const jobTitle = form.getElementById("job-title").value
+    const startDate = form.getElementById("start-date").value
+    const endDate = form.getElementById("end-date").value
+    const description = form.getElementById("description").value
 
     const newObj = {id: data.length+1, company, jobTitle, startDate, endDate, description}
     handleAdd(newObj);
 
-    toggleNewItemFlag();
+    setNewItemFlag(false);
   }
+
+  const handleCancel = () => {
+    setNewItemFlag(false);
+    setSelectedId(0);
+  }
+
+  const updateState = (e) => {
+    e.preventDefault();
+    const oldItemIndex = data.findIndex(it => it.id === selectedId);
+    const newArr = [...data];
+    newArr.splice(oldItemIndex, 1, currentItem);
+    handleChange(newArr);
+  }
+
+  const updateCurrentItem = (e) => {
+    const newItem = {...currentItem, [e.target.name]: e.target.value};
+    setCurrentItem(newItem);
+  }
+
+  useEffect(() => {
+    if(data.length === 0){
+      setCurrentItem({});
+      setSelectedId(0);
+    } else {
+      const item = data.find(it => it.id === selectedId);
+      setCurrentItem(item);
+    }
+  },[data]);
 
   return (
     <>
@@ -36,34 +65,51 @@ function ExperienceEditArea({data, handleChange, handleDelete, handleAdd}){
       {data.map(item => {
         return (
           <Fragment key={item.id}>
-            <div id={item.id} className="hwrapper subtitle-hwrapper">
+            <div className="hwrapper subtitle-hwrapper">
               <h3 id={item.id} onClick={handleSelectId}>{item.company}</h3>
-              <DeleteButton handleDelete={handleDelete} />
+              <DeleteButton handleDelete={() => handleDelete(item.id)} />
             </div>
-            { newItemFlag === false && (item.id === selectedId || data.length === 1) ?
-              <div id={item.id} className="wrapper">
-                <label htmlFor="company-name">Company <input type="text" id="company-name" name="company" value={item.company} onChange={handleChange} /></label>
-                <label htmlFor="job-title">Job title <input type="text" id="job-title" name="jobTitle" value={item.jobTitle} onChange={handleChange} /></label>
-                <label htmlFor="start-date">Start date <input type="text" id="start-date" name="startDate" value={item.startDate} onChange={handleChange}/></label>
-                <label htmlFor="end-date">End date <input type="text" id="end-date" name="endDate" value={item.endDate} onChange={handleChange}/></label>
-                <label htmlFor="description">Description<textarea name="description" id="description" rows={6} value={item.description} onChange={handleChange} ></textarea></label>
-              </div>
+            { !newItemFlag && (item.id === selectedId || data.length === 1) ?
+              <form id="update-experience-form" onSubmit={updateState} className="wrapper">
+                <label htmlFor="company-name">Company
+                  <input type="text" id="company-name" name="company" value={currentItem.company} onChange={updateCurrentItem} required />
+                </label>
+                <label htmlFor="job-title">Job title
+                  <input type="text" id="job-title" name="jobTitle" value={currentItem.jobTitle} onChange={updateCurrentItem} required />
+                </label>
+                <label htmlFor="start-date">Start date
+                  <input type="text" id="start-date" name="startDate" value={currentItem.startDate} onChange={updateCurrentItem} required />
+                </label>
+                <label htmlFor="end-date">End date
+                  <input type="text" id="end-date" name="endDate" value={currentItem.endDate} onChange={updateCurrentItem} required/>
+                </label>
+                <label htmlFor="description">Description
+                  <textarea name="description" id="description" rows={6} value={currentItem.description} onChange={updateCurrentItem} ></textarea>
+                </label>
+                <div className="form-buttons-container">
+                  <button type="button" onClick={handleCancel}>Cancel</button>
+                  <button type="submit">Save</button>
+                </div>
+              </form>
               : ""
             }
           </Fragment>
         )
       })}
-      {newItemFlag === false && <button onClick={toggleNewItemFlag}>Add</button>}
-      {newItemFlag === true && (
+      {!newItemFlag && <button onClick={() => {setNewItemFlag(true)}}>Add</button>}
+      {newItemFlag && (
         <>
-          <div className="wrapper">
-            <label htmlFor="company-name">Company <input type="text" id="company-name" name="company" /></label>
-            <label htmlFor="job-title">Job title <input type="text" id="job-title" name="jobTitle" /></label>
-            <label htmlFor="start-date">Start date <input type="text" id="start-date" name="startDate" /></label>
-            <label htmlFor="end-date">End date <input type="text" id="end-date" name="endDate" /></label>
+          <form id="new-experience-form" className="wrapper" onSubmit={handleAddNewItem}>
+            <label htmlFor="company-name">Company <input type="text" id="company-name" name="company" required/></label>
+            <label htmlFor="job-title">Job title <input type="text" id="job-title" name="jobTitle" required/></label>
+            <label htmlFor="start-date">Start date <input type="text" id="start-date" name="startDate" required/></label>
+            <label htmlFor="end-date">End date <input type="text" id="end-date" name="endDate" required/></label>
             <label htmlFor="description">Description<textarea name="description" id="description" rows={6}></textarea></label>
-            <button onClick={handleAddNewItem}>Save</button>
-          </div>
+            <div className="form-buttons-container">
+              <button type="button" onClick={handleCancel}>Cancel</button>
+              <button type="submit">Save</button>
+            </div>
+          </form>
         </>
       )}
     </>

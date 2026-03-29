@@ -6,12 +6,9 @@ import "../styles/EditSection.css";
 function EditSection({cvInfo, setCVInfo}){
   const [selectedArea, setSelectedArea] = useState(1);
 
-  const handleEditAreaButton = (id) => {
-    setSelectedArea(id);
-  }
   return (
     <section className="edit-section">
-      <ButtonList handleEditAreaButton={handleEditAreaButton} selectedArea={selectedArea} />
+      <ButtonList setSelectedArea={setSelectedArea} selectedArea={selectedArea} />
       <EditArea selectedArea={selectedArea} cvInfo={cvInfo} setCVInfo={setCVInfo} />
     </section>
   )

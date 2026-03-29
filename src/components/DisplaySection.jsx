@@ -8,7 +8,24 @@ import { mdiLinkedin } from '@mdi/js';
 import { mdiGithub } from '@mdi/js';
 import "../styles/DisplaySection.css";
 
-function DisplaySection({cvInfo}){
+function DisplaySection({cvInfo, loadSampleCV, clearCV}){
+  function isEmpty(obj) {
+    for(let prop in obj) {
+      if(obj.hasOwnProperty(prop))
+        return false;
+    }
+
+    return true;
+  }
+
+  function hasData(obj) {
+    for(let prop in obj) {
+      if(obj[prop] !== undefined && obj[prop] !== null && obj[prop] !== "")
+        return true;
+    }
+
+    return false;
+  }
   return (
     <section className="display-section">
       <section className="display-subsection personal">
@@ -20,51 +37,55 @@ function DisplaySection({cvInfo}){
             {cvInfo["personal"].phone && <p><Icon path={mdiPhone} size={1} /> {cvInfo["personal"].phone}</p>}
           </div>
         </div>
+        <div className="buttons-container">
+          <button className="load-sample-btn" onClick={loadSampleCV}>Sample</button>
+          <button className="clear-btn" onClick={clearCV}>Clear</button>
+        </div>
       </section>
-      <section className="display-subsection education">
+      {cvInfo['education'].length > 0 && <section className="display-subsection education">
         <h2>Education</h2>
         {cvInfo["education"].map(item => {
           return (
-            <Fragment key={item.id}>
+            <div key={item.id} className="education-card">
               <div className="hwrapper">
                 <div className="vwrapper">
-                  <h3>{item.school}</h3>
-                  <p>Degree: {item.degree}</p>
+                  <h3 className="school">{item.school}</h3>
+                  <p><span className="faded-text">Degree: </span>{item.degree}</p>
                 </div>
-                <p>{item.startDate} - {item.endDate}</p>
+                <p className="date">{item.startDate} - {item.endDate}</p>
               </div>
-            </Fragment>
+            </div>
           )
         })}
-      </section>
-      <section className="display-subsection experience">
+      </section>}
+      {cvInfo['experience'].length > 0 &&<section className="display-subsection experience">
         <h2>Experience</h2>
         {cvInfo["experience"].map(item => {
           return (
-            <Fragment key={item.id}>
+            <div key={item.id} className="experience-card">
               <div className="hwrapper">
                 <div className="vwrapper">
-                  <h3>{item.company}</h3>
-                  <p>{item.jobTitle}</p>
-                  <p>{item.description}</p>
+                  <h3 className="company">{item.company}</h3>
+                  <p className="job-title">{item.jobTitle}</p>
+                  <p className="description">{item.description}</p>
                 </div>
-                <p>{item.startDate} - {item.endDate}</p>
+                <p className="date">{item.startDate} - {item.endDate}</p>
               </div>
-            </Fragment>
+            </div>
           )
         })}
-      </section>
-      <section className="display-subsection skills">
+      </section>}
+      {hasData(cvInfo.skills) && <section className="display-subsection skills">
         <h2>Skills and certifications</h2>
-        {cvInfo.skills?.skills && <p>Skills: {cvInfo["skills"]["skills"]}</p>}
-        {cvInfo.skills?.certifications && <p>Certifications: {cvInfo["skills"]["certifications"]}</p>}
-      </section>
-      <section className="display-subsection links">
+        {cvInfo.skills?.skills && <p><span className="faded-text">Skills: </span>{cvInfo["skills"]["skills"]}</p>}
+        {cvInfo.skills?.certifications && <p><span className="faded-text">Certifications: </span>{cvInfo["skills"]["certifications"]}</p>}
+      </section>}
+      {hasData(cvInfo.links) && <section className="display-subsection links">
         <h2>Links</h2>
         {cvInfo["links"].website && <a href="#"><Icon path={mdiWeb} size={1} /> {cvInfo["links"].website}</a>}
         {cvInfo["links"].linkedin && <a href="#"><Icon path={mdiLinkedin} size={1} /> {cvInfo["links"].linkedin}</a>}
         {cvInfo["links"].github && <a href="#"><Icon path={mdiGithub} size={1} /> {cvInfo["links"].github}</a>}
-      </section>
+      </section>}
     </section>
   )
 }

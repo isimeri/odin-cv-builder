@@ -1,17 +1,16 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Fragment } from "react";
 import DeleteButton from "./DeleteButton";
 
 function EducationEditArea({data, handleChange, handleDelete, handleAdd}){
   const [selectedId, setSelectedId] = useState(0);
   const [newItemFlag, setNewItemFlag] = useState(false);
+  const [currentItem, setCurrentItem] = useState({});
 
   const handleSelectId = (e) => {
     setSelectedId(parseInt(e.target.id));
-  }
-
-  const toggleNewItemFlag = () => {
-    setNewItemFlag(!newItemFlag);
+    const item = data.find(it => it.id === parseInt(e.target.id));
+    setCurrentItem(item);
   }
 
   const handleAddNewItem = () => {
@@ -23,8 +22,36 @@ function EducationEditArea({data, handleChange, handleDelete, handleAdd}){
     const newObj = {id: data.length+1, school, degree, startDate, endDate}
     handleAdd(newObj);
 
-    toggleNewItemFlag();
+    setNewItemFlag(false);
   }
+
+  const handleCancel = () => {
+    setNewItemFlag(false);
+    setSelectedId(0);
+  }
+
+  const updateState = (e) => {
+    e.preventDefault();
+    const oldItemIndex = data.findIndex(it => it.id === selectedId);
+    const newArr = [...data];
+    newArr.splice(oldItemIndex, 1, currentItem);
+    handleChange(newArr);
+  }
+
+  const updateCurrentItem = (e) => {
+    const newItem = {...currentItem, [e.target.name]: e.target.value};
+    setCurrentItem(newItem);
+  }
+
+  useEffect(() => {
+    if(data.length === 0){
+      setCurrentItem({});
+      setSelectedId(0);
+    } else {
+      const item = data.find(it => it.id === selectedId);
+      setCurrentItem(item);
+    }
+  },[data]);
 
   return (
     <>
@@ -34,32 +61,39 @@ function EducationEditArea({data, handleChange, handleDelete, handleAdd}){
       {data.map(item => {
         return (
           <Fragment key={item.id}>
-            <div id={item.id} className="hwrapper subtitle-hwrapper">
+            <div className="hwrapper subtitle-hwrapper">
               <h3 id={item.id} onClick={handleSelectId}>{item.school}</h3>
-              <DeleteButton handleDelete={handleDelete} />
+              <DeleteButton handleDelete={() => handleDelete(item.id)} />
             </div>
             { newItemFlag === false && (item.id === selectedId || data.length === 1) ?
-              <div id={item.id} className="wrapper">
-                <label htmlFor="school">School <input type="text" id="school" name="school" value={item.school} onChange={handleChange}/></label>
-                <label htmlFor="degree">Degree <input type="text" id="degree" name="degree" value={item.degree} onChange={handleChange}/></label>
-                <label htmlFor="start-date">Start date <input type="text" id="start-date" name="startDate" value={item.startDate} onChange={handleChange}/></label>
-                <label htmlFor="end-date">End date <input type="text" id="end-date" name="endDate" value={item.endDate} onChange={handleChange}/></label>
-              </div>
+              <form id="update-education-form" onSubmit={updateState} className="wrapper">
+                <label htmlFor="school">School <input type="text" id="school" name="school" value={currentItem.school} onChange={updateCurrentItem}/></label>
+                <label htmlFor="degree">Degree <input type="text" id="degree" name="degree" value={currentItem.degree} onChange={updateCurrentItem}/></label>
+                <label htmlFor="start-date">Start date <input type="text" id="start-date" name="startDate" value={currentItem.startDate} onChange={updateCurrentItem}/></label>
+                <label htmlFor="end-date">End date <input type="text" id="end-date" name="endDate" value={currentItem.endDate} onChange={updateCurrentItem}/></label>
+                <div className="form-buttons-container">
+                  <button type="button" onClick={handleCancel}>Cancel</button>
+                  <button type="submit">Save</button>
+                </div>
+              </form>
               : ""
             }
           </Fragment>
         )
       })}
-      {newItemFlag === false && <button onClick={toggleNewItemFlag}>Add</button>}
-      {newItemFlag === true && (
+      { !newItemFlag && <button onClick={() => setNewItemFlag(true)}>Add</button>}
+       {newItemFlag && (
         <>
-          <div className="wrapper">
-            <label htmlFor="school">School <input type="text" id="school" name="school" /></label>
-            <label htmlFor="degree">Degree <input type="text" id="degree" name="degree" /></label>
+          <form id="new-education-form" className="wrapper" onSubmit={handleAddNewItem}>
+            <label htmlFor="school">School <input type="text" id="school" name="school" required /></label>
+            <label htmlFor="degree">Degree <input type="text" id="degree" name="degree" required /></label>
             <label htmlFor="start-date">Start date <input type="text" id="start-date" name="startDate" /></label>
             <label htmlFor="end-date">End date <input type="text" id="end-date" name="endDate" /></label>
-            <button onClick={handleAddNewItem}>Save</button>
-          </div>
+            <div className="form-buttons-container">
+              <button type="button" onClick={handleCancel}>Cancel</button>
+              <button type="submit">Save</button>
+            </div>
+          </form>
         </>
       )}
     </>

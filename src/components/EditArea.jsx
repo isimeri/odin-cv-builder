@@ -15,20 +15,20 @@ function EditArea({selectedArea, cvInfo, setCVInfo}){
     setCVInfo(newState);
   }
 
-  const handleChangeArray = (e) => {
-    const arr = cvInfo[areas[selectedArea-1]];
-    const index = arr.findIndex(item => item.id === parseInt(e.target.closest(".wrapper").id));
-    const item = arr[index];
-    const newItem = {...item, [e.target.name]: e.target.value};
-    const newArr = [...arr];
-    newArr.splice(index, 1, newItem);
-    const newState = {...cvInfo, [areas[selectedArea-1]]: newArr};
+  const handleChangeArray = (arrItem) => {
+    // const arr = cvInfo[areas[selectedArea-1]];
+    // const index = arr.findIndex(item => item.id === parseInt(e.target.closest(".wrapper").id));
+    // const item = arr[index];
+    // const newItem = {...item, [e.target.name]: e.target.value};
+    // const newArr = [...arr];
+    // newArr.splice(index, 1, newItem);
+    const newState = {...cvInfo, [areas[selectedArea-1]]: arrItem};
     setCVInfo(newState);
   }
 
-  const deleteItemArray = (e) => {
+  const deleteItemArray = (id) => {
     const arr = cvInfo[areas[selectedArea-1]];
-    const index = arr.findIndex(item => item.id === parseInt(e.target.closest(".hwrapper").id));
+    const index = arr.findIndex(item => item.id === id);
     const newArr = [...arr];
     newArr.splice(index, 1);
     const newState = {...cvInfo, [areas[selectedArea-1]]: newArr};
