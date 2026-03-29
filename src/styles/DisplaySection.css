@@ -38,14 +38,6 @@
   align-items: center;
   gap: 0.5rem;
 }
-.display-subsection.personal > .buttons-container{
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.5rem;
-}
-.load-sample-btn, .clear-btn{
-  padding: 0.5rem 1rem;
-}
 .display-subsection.education, .display-subsection.experience{
   display: flex;
   flex-direction: column;

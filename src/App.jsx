@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import EditSection from "./components/EditSection";
 import DisplaySection from "./components/DisplaySection";
+import { useReactToPrint } from 'react-to-print';
 import "./styles/App.css";
 
 const emptyCV = {
@@ -29,12 +30,12 @@ const exampleCV = {
     lastName: "Smith",
     email: "john.smith@emoil.comb",
     phone: "555-555-5555",
-    description: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Necessitatibus corporis non soluta minima dolor nobis ab sapiente tenetur assumenda expedita quidem harum, corrupti earum dicta aliquam."
+    description: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Necessitatibus corporis non soluta minima dolor nobis ab sapiente tenetur assumenda expedita quidem harum."
   },
   education: [
     {
       id: 1,
-      school: "Porkrub University",
+      school: "Porktub University",
       degree: "Software engineer",
       startDate: "sep/2005",
       endDate: "jul/2008"
@@ -66,7 +67,7 @@ const exampleCV = {
     },
     {
       id: 3,
-      company: "SecSonship",
+      company: "Flurflaba Corp",
       jobTitle: "CEO",
       startDate: "nov/2022",
       endDate: "present",
@@ -96,11 +97,17 @@ function App() {
     setCVInfo(emptyCV);
   }
 
+  const componentRef = useRef();
+  const handlePrint = useReactToPrint({
+    contentRef: componentRef,
+    documentTitle: `CV`
+  });
+
 
   return (
     <div className="App">
-      <EditSection cvInfo={cvInfo} setCVInfo={setCVInfo} />
-      <DisplaySection cvInfo={cvInfo} loadSampleCV={loadSampleCV} clearCV={clearCV} />
+      <EditSection cvInfo={cvInfo} setCVInfo={setCVInfo} handlePrint={handlePrint} loadSampleCV={loadSampleCV} clearCV={clearCV}/>
+      <DisplaySection cvInfo={cvInfo} reference={componentRef} />
     </div>
   );
 }

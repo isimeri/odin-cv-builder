@@ -6,7 +6,7 @@ import LinksEditArea from "./LinksEditArea";
 import "../styles/EditArea.css";
 
 
-function EditArea({selectedArea, cvInfo, setCVInfo}){
+function EditArea({selectedArea, cvInfo, setCVInfo, handlePrint, loadSampleCV, clearCV}){
   const areas = ["personal", "education", "experience", "skills", "links"];
 
   const handleChange = (e) => {
@@ -54,12 +54,19 @@ function EditArea({selectedArea, cvInfo, setCVInfo}){
   }
 
   return (
-    <div className="edit-area">
-      {selectedArea === 1 && <PersonalEditArea data={cvInfo["personal"]} handleChange={handleChange} handleDelete={deleteItem} />}
-      {selectedArea === 2 && <EducationEditArea data={cvInfo["education"]} handleChange={handleChangeArray} handleDelete={deleteItemArray} handleAdd={addItemArray} />}
-      {selectedArea === 3 && <ExperienceEditArea data={cvInfo["experience"]} handleChange={handleChangeArray} handleDelete={deleteItemArray} handleAdd={addItemArray} />}
-      {selectedArea === 4 && <SkillsEditArea data={cvInfo["skills"]} handleChange={handleChange} handleDelete={deleteItem}/>}
-      {selectedArea === 5 && <LinksEditArea data={cvInfo["links"]} handleChange={handleChange} handleDelete={deleteItem}/>}
+    <div className="edit-section-right">
+      <div className="buttons-container">
+        <button className="load-sample-btn" onClick={loadSampleCV}>Sample</button>
+        <button className="clear-btn" onClick={clearCV}>Clear</button>
+        <button className="download-pdf-btn" onClick={handlePrint}>PDF</button>
+      </div>
+      <div className="edit-area">
+        {selectedArea === 1 && <PersonalEditArea data={cvInfo["personal"]} handleChange={handleChange} handleDelete={deleteItem} />}
+        {selectedArea === 2 && <EducationEditArea data={cvInfo["education"]} handleChange={handleChangeArray} handleDelete={deleteItemArray} handleAdd={addItemArray} />}
+        {selectedArea === 3 && <ExperienceEditArea data={cvInfo["experience"]} handleChange={handleChangeArray} handleDelete={deleteItemArray} handleAdd={addItemArray} />}
+        {selectedArea === 4 && <SkillsEditArea data={cvInfo["skills"]} handleChange={handleChange} handleDelete={deleteItem}/>}
+        {selectedArea === 5 && <LinksEditArea data={cvInfo["links"]} handleChange={handleChange} handleDelete={deleteItem}/>}
+      </div>
     </div>
   )
 }

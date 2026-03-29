@@ -1,3 +1,22 @@
+.edit-section-right{
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex-grow: 1;
+}
+.edit-section-right > .buttons-container{
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background-color: var(--gray2);
+  border-radius: 0.5rem;
+
+}
+.load-sample-btn, .clear-btn, .download-pdf-btn{
+  padding: 0.2rem 0.5rem;
+  font-size: 1rem;
+}
 .edit-area, .edit-area > .wrapper{
   display: flex;
   flex-direction: column;
@@ -9,9 +28,6 @@
   background-color: var(--gray2);
   color: var(--gray7);
   border-radius: 0.5rem;
-}
-.new-experience-form, .update-experience-form{
-
 }
 .form-buttons-container{
   display: flex;

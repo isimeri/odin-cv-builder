@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Fragment } from "react";
+
 import Icon from '@mdi/react';
 import { mdiPhone } from '@mdi/js';
 import { mdiEmail } from '@mdi/js';
@@ -8,7 +8,7 @@ import { mdiLinkedin } from '@mdi/js';
 import { mdiGithub } from '@mdi/js';
 import "../styles/DisplaySection.css";
 
-function DisplaySection({cvInfo, loadSampleCV, clearCV}){
+function DisplaySection({cvInfo, reference}){
   function isEmpty(obj) {
     for(let prop in obj) {
       if(obj.hasOwnProperty(prop))
@@ -27,7 +27,7 @@ function DisplaySection({cvInfo, loadSampleCV, clearCV}){
     return false;
   }
   return (
-    <section className="display-section">
+    <section className="display-section" ref={reference}>
       <section className="display-subsection personal">
         <p className="fullname">{cvInfo["personal"].firstName} {cvInfo["personal"].lastName}</p>
         <div className="hwrapper">
@@ -37,10 +37,11 @@ function DisplaySection({cvInfo, loadSampleCV, clearCV}){
             {cvInfo["personal"].phone && <p><Icon path={mdiPhone} size={1} /> {cvInfo["personal"].phone}</p>}
           </div>
         </div>
-        <div className="buttons-container">
+        {/* <div className="buttons-container">
           <button className="load-sample-btn" onClick={loadSampleCV}>Sample</button>
           <button className="clear-btn" onClick={clearCV}>Clear</button>
-        </div>
+          <button className="download-pdf-btn" onClick={handlePrint}>PDF</button>
+        </div> */}
       </section>
       {cvInfo['education'].length > 0 && <section className="display-subsection education">
         <h2>Education</h2>
