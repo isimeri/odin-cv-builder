@@ -79,9 +79,9 @@ const exampleCV = {
     certifications: "MTT Data Structures, MTT Algorithms"
   },
   links: {
-    website: "johnsmith.teck",
-    linkedin: "linkedin.com/john-smith-teck",
-    github: "github.com/johnsmithteck"
+    website: "john-smith-example.teck",
+    linkedin: "linkedin.com/john-smith-teck-example",
+    github: "github.com/johnsmithteckexample"
 
   }
 };

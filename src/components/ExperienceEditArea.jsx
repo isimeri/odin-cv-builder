@@ -58,7 +58,7 @@ function ExperienceEditArea({data, handleChange, handleDelete, handleAdd}){
   },[data]);
 
   return (
-    <>
+    <div className="experience-edit-area">
       <div className="hwrapper title-hwrapper">
         <h2>Experience</h2>
       </div>
@@ -67,7 +67,7 @@ function ExperienceEditArea({data, handleChange, handleDelete, handleAdd}){
           <Fragment key={item.id}>
             <div className="hwrapper subtitle-hwrapper">
               <h3 id={item.id} onClick={handleSelectId}>{item.company}</h3>
-              <DeleteButton handleDelete={() => handleDelete(item.id)} />
+              <button className="delete-btn" onClick={handleDelete}>Delete</button>
             </div>
             { !newItemFlag && (item.id === selectedId) ?
               <form id="update-experience-form" onSubmit={updateState} className="wrapper">
@@ -112,7 +112,7 @@ function ExperienceEditArea({data, handleChange, handleDelete, handleAdd}){
           </form>
         </>
       )}
-    </>
+    </div>
   )
 }
 

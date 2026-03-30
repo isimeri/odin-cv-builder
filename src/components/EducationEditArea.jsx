@@ -54,7 +54,7 @@ function EducationEditArea({data, handleChange, handleDelete, handleAdd}){
   },[data]);
 
   return (
-    <>
+    <div className="education-edit-area">
       <div className="hwrapper title-hwrapper">
         <h2>Education</h2>
       </div>
@@ -63,7 +63,7 @@ function EducationEditArea({data, handleChange, handleDelete, handleAdd}){
           <Fragment key={item.id}>
             <div className="hwrapper subtitle-hwrapper">
               <h3 id={item.id} onClick={handleSelectId}>{item.school}</h3>
-              <DeleteButton handleDelete={() => handleDelete(item.id)} />
+              <button className="delete-btn" onClick={handleDelete}>Delete</button>
             </div>
             { newItemFlag === false && (item.id === selectedId) ?
               <form id="update-education-form" onSubmit={updateState} className="wrapper">
@@ -96,7 +96,7 @@ function EducationEditArea({data, handleChange, handleDelete, handleAdd}){
           </form>
         </>
       )}
-    </>
+    </div>
   )
 }
 

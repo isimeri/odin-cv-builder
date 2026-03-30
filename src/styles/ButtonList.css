@@ -5,18 +5,19 @@
   padding: 0.6rem;
   background-color: var(--gray2);
   border-radius: 0.5rem;
+  box-shadow: var(--box-shadow);
 }
 .button-list button {
   padding: 0.5rem;
-  background-color: var(--gray6);
-  color: var(--gray1);
-}
-.button-list button:hover {
-  box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.5);
-  background-color: var(--gray7);
 }
 
 .button-list button.selected {
-  color: var(--gray7);
-  background-color: var(--gray1);
+  color: var(--text-color-complementary);
+  background-color: var(--btn-selected);
+  box-shadow: var(--button-shadow);
+}
+.button-list button.selected:hover {
+  color: var(--text-color-complementary);
+  background-color: var(--btn-selected);
+  box-shadow: var(--button-shadow);
 }

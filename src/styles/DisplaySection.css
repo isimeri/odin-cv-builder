@@ -2,10 +2,11 @@
 .display-section{
   flex-grow: 3;
   flex-basis: 0;
-  color: var(--gray0);
+  color: var(--text-color);
   overflow: scroll;
   border-radius: 0.5rem;
   background-color: var(--gray7);
+  box-shadow: var(--box-shadow);
 }
 .display-subsection{
   padding: 1rem;
@@ -20,7 +21,7 @@
 }
 .display-subsection.personal{
   background-color: var(--gray2);
-  color: var(--gray7);
+  color: var(--text-color-complementary);
 }
 .display-subsection.personal > .fullname{
   font-size: 3rem;
@@ -59,7 +60,7 @@
 }
 .education-card .date, .experience-card .date{
   font-size: 0.9rem;
-  color: var(--gray1)
+  color: var(--text-color-faded2);
 }
 .experience-card .job-title{
   font-weight: bold;
@@ -75,8 +76,15 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  color: var(--red0);
+  font-weight: bold;
+  text-decoration: none;
+}
+.display-subsection.links > a:hover{
+  color: var(--red1);
+  text-decoration: underline;
 }
 
 .faded-text{
-  color: var(--gray1);
+  color: var(--text-color-faded2);
 }
