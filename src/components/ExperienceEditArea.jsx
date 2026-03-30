@@ -16,12 +16,12 @@ function ExperienceEditArea({data, handleChange, handleDelete, handleAdd}){
 
   const handleAddNewItem = (e) => {
     e.preventDefault();
-    const form = document.querySelector("#new-experience-form")
-    const company = form.getElementById("company-name").value
-    const jobTitle = form.getElementById("job-title").value
-    const startDate = form.getElementById("start-date").value
-    const endDate = form.getElementById("end-date").value
-    const description = form.getElementById("description").value
+    // const form = document.querySelector("#new-experience-form")
+    const company = document.getElementById("company-name").value
+    const jobTitle = document.getElementById("job-title").value
+    const startDate = document.getElementById("start-date").value
+    const endDate = document.getElementById("end-date").value
+    const description = document.getElementById("description").value
 
     const newObj = {id: data.length+1, company, jobTitle, startDate, endDate, description}
     handleAdd(newObj);
@@ -69,7 +69,7 @@ function ExperienceEditArea({data, handleChange, handleDelete, handleAdd}){
               <h3 id={item.id} onClick={handleSelectId}>{item.company}</h3>
               <DeleteButton handleDelete={() => handleDelete(item.id)} />
             </div>
-            { !newItemFlag && (item.id === selectedId || data.length === 1) ?
+            { !newItemFlag && (item.id === selectedId) ?
               <form id="update-experience-form" onSubmit={updateState} className="wrapper">
                 <label htmlFor="company-name">Company
                   <input type="text" id="company-name" name="company" value={currentItem.company} onChange={updateCurrentItem} required />

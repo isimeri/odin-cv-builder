@@ -106,8 +106,14 @@ function App() {
 
   return (
     <div className="App">
-      <EditSection cvInfo={cvInfo} setCVInfo={setCVInfo} handlePrint={handlePrint} loadSampleCV={loadSampleCV} clearCV={clearCV}/>
-      <DisplaySection cvInfo={cvInfo} reference={componentRef} />
+      <h1 className="title">Resume Builder</h1>
+      <main>
+        <EditSection cvInfo={cvInfo} setCVInfo={setCVInfo} handlePrint={handlePrint} loadSampleCV={loadSampleCV} clearCV={clearCV}/>
+        <DisplaySection cvInfo={cvInfo} reference={componentRef} />
+      </main>
+      <footer>
+        <p>Developed by <a href="https://github.com/isimeri">isimeri</a> as part of <a href="https://www.theodinproject.com">The Odin Project</a> curriculum.</p>
+      </footer>
     </div>
   );
 }

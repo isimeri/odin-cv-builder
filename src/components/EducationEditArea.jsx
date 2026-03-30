@@ -14,12 +14,12 @@ function EducationEditArea({data, handleChange, handleDelete, handleAdd}){
   }
 
   const handleAddNewItem = () => {
-    const school = document.getElementById("school").value
-    const degree = document.getElementById("degree").value
-    const startDate = document.getElementById("start-date").value
-    const endDate = document.getElementById("end-date").value
+    const school = document.getElementById("school").value;
+    const degree = document.getElementById("degree").value;
+    const startDate = document.getElementById("start-date").value;
+    const endDate = document.getElementById("end-date").value;
 
-    const newObj = {id: data.length+1, school, degree, startDate, endDate}
+    const newObj = {id: data.length+1, school, degree, startDate, endDate};
     handleAdd(newObj);
 
     setNewItemFlag(false);
@@ -65,7 +65,7 @@ function EducationEditArea({data, handleChange, handleDelete, handleAdd}){
               <h3 id={item.id} onClick={handleSelectId}>{item.school}</h3>
               <DeleteButton handleDelete={() => handleDelete(item.id)} />
             </div>
-            { newItemFlag === false && (item.id === selectedId || data.length === 1) ?
+            { newItemFlag === false && (item.id === selectedId) ?
               <form id="update-education-form" onSubmit={updateState} className="wrapper">
                 <label htmlFor="school">School <input type="text" id="school" name="school" value={currentItem.school} onChange={updateCurrentItem}/></label>
                 <label htmlFor="degree">Degree <input type="text" id="degree" name="degree" value={currentItem.degree} onChange={updateCurrentItem}/></label>
