@@ -1,5 +1,3 @@
-import { useState } from "react";
-
 import Icon from '@mdi/react';
 import { mdiPhone } from '@mdi/js';
 import { mdiEmail } from '@mdi/js';
@@ -9,23 +7,15 @@ import { mdiGithub } from '@mdi/js';
 import "../styles/DisplaySection.css";
 
 function DisplaySection({cvInfo, reference}){
-  function isEmpty(obj) {
-    for(let prop in obj) {
-      if(obj.hasOwnProperty(prop))
-        return false;
-    }
-
-    return true;
-  }
 
   function hasData(obj) {
     for(let prop in obj) {
       if(obj[prop] !== undefined && obj[prop] !== null && obj[prop] !== "")
         return true;
     }
-
     return false;
   }
+  
   return (
     <section className="display-section" ref={reference}>
       <section className="display-subsection personal">

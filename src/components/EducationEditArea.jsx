@@ -9,6 +9,7 @@ function EducationEditArea({data, handleChange, handleDelete, handleAdd}){
 
   const handleSelectId = (e) => {
     setSelectedId(parseInt(e.target.id));
+    setNewItemFlag(false);
     const item = data.find(it => it.id === parseInt(e.target.id));
     setCurrentItem(item);
   }
@@ -22,6 +23,7 @@ function EducationEditArea({data, handleChange, handleDelete, handleAdd}){
     const newObj = {id: data.length+1, school, degree, startDate, endDate};
     handleAdd(newObj);
 
+    setSelectedId(newObj.id);
     setNewItemFlag(false);
   }
 

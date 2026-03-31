@@ -9,6 +9,7 @@ function ExperienceEditArea({data, handleChange, handleDelete, handleAdd}){
 
   const handleSelectId = (e) => {
     setSelectedId(parseInt(e.target.id));
+    setNewItemFlag(false);
     const item = data.find(it => it.id === parseInt(e.target.id));
     setCurrentItem(item);
   }
@@ -26,6 +27,7 @@ function ExperienceEditArea({data, handleChange, handleDelete, handleAdd}){
     const newObj = {id: data.length+1, company, jobTitle, startDate, endDate, description}
     handleAdd(newObj);
 
+    setSelectedId(newObj.id);
     setNewItemFlag(false);
   }
 
